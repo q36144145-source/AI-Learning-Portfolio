@@ -319,7 +319,7 @@ with what range and what resolution — would have?**
 - [x] `w12/currents.txt` and `w12/budget.txt`（另有 `w12/budget_ai_design.txt`）
 - [x] Section 1 filled in **before** run A; section 4 **before** run 3
 - [x] The analyser capture and screenshot, or a sentence saying why not（在家，沒有分析儀，見第 6 節）
-- [ ] `report.py` and `budget.py` committed, so your numbers can be reproduced
+- [x] `report.py` and `budget.py` committed, so your numbers can be reproduced（作品集 PR #4，已 merge）
 - [x] Two entries in `AI_USAGE.md` — the seven-day design and the datasheet row
 - [x] This sheet, filled in
 - [ ] Google Form submitted **before you leave the room**
