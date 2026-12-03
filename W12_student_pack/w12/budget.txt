@@ -1,0 +1,55 @@
+# budget.txt - 2026-12-03, 陳竑勳 Q36144145. Capacity 500 mAh (1S LiPo, my choice), usable 0.8 (LDO dropout below ~3.5 V + ageing, my estimate).
+
+$ python scripts/budget.py --report w12/run3-b-deep.txt --currents w12/currents.txt --capacity-mah 500 --usable 0.8
+INPUTS
+  report        w12/run3-b-deep.txt  (sleep_mode 2, deep)
+  awake window  75265 us per cycle  (awake_us_mean + boot overhead)
+  sleep window  5000000 us per cycle  (the requested sleep; overhead moved to awake)
+  duty (awake)  0.0148  = 1.48 %
+  capacity      500 mAh, usable fraction 0.8  (both yours, both stated by you)
+  awake         65.9 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-9 Current Consumption in Modem-sleep Mode, 240 MHz single core running 32-bit data access instructions other core idle Typ2 (all peripheral clocks enabled)
+  sleep         0.008 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-10 Current Consumption in Low-Power Modes, Deep-sleep RTC memory and RTC peripherals powered up (8 uA typ)
+
+ALWAYS-ON      I_avg = 65.9000 mA   -> 6.1 h  = 0.25 days
+DUTY-CYCLED    I_avg = 0.9852 mA   -> 406.0 h  = 16.92 days
+               = awake 0.9773 + sleep 0.0079 mA
+RATIO          duty-cycled / always-on = 66.9 x
+               (mAh x usable / mA = hours. Voltage cancels because capacity is in mAh, not mWh.)
+
+DOMINANT ROW   awake: 99.2 % of the duty-cycled average
+
+SENSITIVITY    the sleep row is the one no instrument in this room measured.
+               if sleep were  10x (0.08 mA): I_avg = 1.0561 mA -> 378.8 h = 15.78 days
+               if sleep were 100x (0.8 mA): I_avg = 1.7654 mA -> 226.6 h = 9.44 days
+
+VERDICT        arithmetic complete. Every TIME above was measured by your board; every CURRENT
+               was typed by you from the source written next to it. The battery life is only
+               as good as the weaker of those two columns, and today that is the currents.
+
+$ python scripts/budget.py --report w12/run3-b-deep.txt --currents w12/currents.txt --capacity-mah 500 --usable 0.8 --radio w12/runC-radio.txt --radio-every-s 60
+INPUTS
+  report        w12/run3-b-deep.txt  (sleep_mode 2, deep)
+  awake window  75265 us per cycle  (awake_us_mean + boot overhead)
+  sleep window  5000000 us per cycle  (the requested sleep; overhead moved to awake)
+  duty (awake)  0.0148  = 1.48 %
+  capacity      500 mAh, usable fraction 0.8  (both yours, both stated by you)
+  awake         65.9 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-9 Current Consumption in Modem-sleep Mode, 240 MHz single core running 32-bit data access instructions other core idle Typ2 (all peripheral clocks enabled)
+  sleep         0.008 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-10 Current Consumption in Low-Power Modes, Deep-sleep RTC memory and RTC peripherals powered up (8 uA typ)
+  radio         88 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-7 Current Consumption for Wi-Fi (2.4 GHz) in Active Mode, RX 802.11b/g/n HT20 (Peak column used as average; 3.3 V 25 C)
+  radio window  16269908 us every 60 s  = duty 0.27117
+
+ALWAYS-ON      I_avg = 65.9000 mA   -> 6.1 h  = 0.25 days
+DUTY-CYCLED    I_avg = 24.8477 mA   -> 16.1 h  = 0.67 days
+               = awake 0.9773 + sleep 0.0079 + radio 23.8625 mA
+RATIO          duty-cycled / always-on = 2.7 x
+               (mAh x usable / mA = hours. Voltage cancels because capacity is in mAh, not mWh.)
+
+DOMINANT ROW   radio: 96.0 % of the duty-cycled average
+
+SENSITIVITY    the sleep row is the one no instrument in this room measured.
+               if sleep were  10x (0.08 mA): I_avg = 24.9186 mA -> 16.1 h = 0.67 days
+               if sleep were 100x (0.8 mA): I_avg = 25.6279 mA -> 15.6 h = 0.65 days
+
+VERDICT        arithmetic complete. Every TIME above was measured by your board; every CURRENT
+               was typed by you from the source written next to it. The battery life is only
+               as good as the weaker of those two columns, and today that is the currents.

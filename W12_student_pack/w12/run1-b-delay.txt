@@ -1,0 +1,46 @@
+cycle 1  wake=TIMER  asked_us=5000000  got_us=4999915  overhead_us=-85
+  awake_us=28046  work_us=28046  -> delay for 5000 ms
+cycle 2  wake=TIMER  asked_us=5000000  got_us=5000109  overhead_us=109
+  awake_us=28045  work_us=28044  -> delay for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+fresh start: reset=POWERON mode=delay
+  awake_us=28052  work_us=28048  -> delay for 5000 ms
+cycle 1  wake=TIMER  asked_us=5000000  got_us=4999916  overhead_us=-84
+  awake_us=28047  work_us=28045  -> delay for 5000 ms
+cycle 2  wake=TIMER  asked_us=5000000  got_us=5000109  overhead_us=109
+  awake_us=28045  work_us=28044  -> delay for 5000 ms
+cycle 3  wake=TIMER  asked_us=5000000  got_us=5000140  overhead_us=140
+  awake_us=28045  work_us=28044  -> delay for 5000 ms
+cycle 4  wake=TIMER  asked_us=5000000  got_us=5000140  overhead_us=140
+  awake_us=28045  work_us=28044  -> delay for 5000 ms
+cycle 5  wake=TIMER  asked_us=5000000  got_us=5000141  overhead_us=141
+
+=== W12 REPORT ===
+sketch               = B-sleep
+work_reps            = 20000
+sleep_mode           = 0
+sleep_mode_name      = delay
+cycles_planned       = 5
+cycles_done          = 5
+reset_reason_last    = POWERON
+wake_cause_timer     = 5
+wake_cause_other     = 0
+sleep_rejected       = 0
+awake_us_mean        = 28046
+awake_us_max         = 28052
+work_us_mean         = 28045
+sleep_us_requested   = 5000000
+sleep_us_mean        = 5000089
+sleep_us_min         = 4999916
+sleep_us_max         = 5000141
+overhead_us_mean     = 89
+overhead_us_max      = 141
+=== END ===

@@ -1,0 +1,56 @@
+# budget_ai_design.txt - AI_USAGE entry 1 check: the AI's 200 mAh battery, my sourced ESP32-S3 rows, my run 3 duty.
+# The AI's own uA figures (nRF52832 etc.) carry no source, so budget.py cannot take them; this runs the design's capacity and upload interval (hourly) on the hardware I measured.
+
+$ python scripts/budget.py --report w12/run3-b-deep.txt --currents w12/currents.txt --capacity-mah 200 --usable 0.8
+INPUTS
+  report        w12/run3-b-deep.txt  (sleep_mode 2, deep)
+  awake window  75265 us per cycle  (awake_us_mean + boot overhead)
+  sleep window  5000000 us per cycle  (the requested sleep; overhead moved to awake)
+  duty (awake)  0.0148  = 1.48 %
+  capacity      200 mAh, usable fraction 0.8  (both yours, both stated by you)
+  awake         65.9 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-9 Current Consumption in Modem-sleep Mode, 240 MHz single core running 32-bit data access instructions other core idle Typ2 (all peripheral clocks enabled)
+  sleep         0.008 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-10 Current Consumption in Low-Power Modes, Deep-sleep RTC memory and RTC peripherals powered up (8 uA typ)
+
+ALWAYS-ON      I_avg = 65.9000 mA   -> 2.4 h  = 0.10 days
+DUTY-CYCLED    I_avg = 0.9852 mA   -> 162.4 h  = 6.77 days
+               = awake 0.9773 + sleep 0.0079 mA
+RATIO          duty-cycled / always-on = 66.9 x
+               (mAh x usable / mA = hours. Voltage cancels because capacity is in mAh, not mWh.)
+
+DOMINANT ROW   awake: 99.2 % of the duty-cycled average
+
+SENSITIVITY    the sleep row is the one no instrument in this room measured.
+               if sleep were  10x (0.08 mA): I_avg = 1.0561 mA -> 151.5 h = 6.31 days
+               if sleep were 100x (0.8 mA): I_avg = 1.7654 mA -> 90.6 h = 3.78 days
+
+VERDICT        arithmetic complete. Every TIME above was measured by your board; every CURRENT
+               was typed by you from the source written next to it. The battery life is only
+               as good as the weaker of those two columns, and today that is the currents.
+
+$ python scripts/budget.py --report w12/run3-b-deep.txt --currents w12/currents.txt --capacity-mah 200 --usable 0.8 --radio w12/runC-radio.txt --radio-every-s 3600
+INPUTS
+  report        w12/run3-b-deep.txt  (sleep_mode 2, deep)
+  awake window  75265 us per cycle  (awake_us_mean + boot overhead)
+  sleep window  5000000 us per cycle  (the requested sleep; overhead moved to awake)
+  duty (awake)  0.0148  = 1.48 %
+  capacity      200 mAh, usable fraction 0.8  (both yours, both stated by you)
+  awake         65.9 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-9 Current Consumption in Modem-sleep Mode, 240 MHz single core running 32-bit data access instructions other core idle Typ2 (all peripheral clocks enabled)
+  sleep         0.008 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-10 Current Consumption in Low-Power Modes, Deep-sleep RTC memory and RTC peripherals powered up (8 uA typ)
+  radio         88 mA   <- datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-7 Current Consumption for Wi-Fi (2.4 GHz) in Active Mode, RX 802.11b/g/n HT20 (Peak column used as average; 3.3 V 25 C)
+  radio window  16269908 us every 3600 s  = duty 0.00452
+
+ALWAYS-ON      I_avg = 65.9000 mA   -> 2.4 h  = 0.10 days
+DUTY-CYCLED    I_avg = 1.3829 mA   -> 115.7 h  = 4.82 days
+               = awake 0.9773 + sleep 0.0079 + radio 0.3977 mA
+RATIO          duty-cycled / always-on = 47.7 x
+               (mAh x usable / mA = hours. Voltage cancels because capacity is in mAh, not mWh.)
+
+DOMINANT ROW   awake: 70.7 % of the duty-cycled average
+
+SENSITIVITY    the sleep row is the one no instrument in this room measured.
+               if sleep were  10x (0.08 mA): I_avg = 1.4538 mA -> 110.1 h = 4.59 days
+               if sleep were 100x (0.8 mA): I_avg = 2.1631 mA -> 74.0 h = 3.08 days
+
+VERDICT        arithmetic complete. Every TIME above was measured by your board; every CURRENT
+               was typed by you from the source written next to it. The battery life is only
+               as good as the weaker of those two columns, and today that is the currents.
