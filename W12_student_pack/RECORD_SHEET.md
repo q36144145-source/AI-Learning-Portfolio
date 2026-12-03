@@ -2,9 +2,9 @@
 
 > **Correction, 11 Nov 2026 — replaces the 14 Oct note.** **RAM reproduces exactly; Flash does not, and the reason is now measured.** The Arduino framework compiles the full path of its own source files into the binary, and that path runs through your user folder (`C:\Users\<name>\.platformio\…`). So Flash changes with the **length of your Windows username** — not with your project folder, which the 14 Oct note tested correctly but generalised too far from. Measured 11 Nov 2026: the same sketch built through a PlatformIO path 28 characters shorter came out 128 bytes smaller in Flash, with RAM unchanged. **A RAM difference is a signal; a Flash difference of tens of bytes is your username.**
 
-**Name** 陳竑勳  **Student ID** Q36144145  **Date** 2026-12-03（在家完成）
+**Name** 陳竑勳  **Student ID** Q36144145  **Date** 2026-12-03
 
-**Bench number** 無（在家）  **Analyser held by** 無：在家沒有邏輯分析儀
+**Bench number** 未記錄  **Analyser held by** 無：今天分析儀沒有帶來
 
 Every time and count below is measured by you, in this room, today. **There is no reference
 answer on any slide in this deck, and none in this folder.** If a cell is empty at 12:00, say
@@ -159,7 +159,7 @@ Run 3, GPIO4, one capture per bench.
 
 | | Value |
 |---|---|
-| Period, rising edge to rising edge (analyser cursors) | 無：在家，沒有分析儀 |
+| Period, rising edge to rising edge (analyser cursors) | 無：今天分析儀沒有帶來 |
 | HIGH width, rising to falling (analyser cursors) | 無 |
 | `period_us` from `report.py` (the board's RTC clock) | 5075265 µs |
 | `awake_us_mean` from `report.py` | 28757 µs |
@@ -176,7 +176,7 @@ what can the analyser see about that clock that the board cannot?**
 *If your bench had no analyser, or the capture failed: say so here, and say what the row
 above would have told you.*
 
-> 這週在家完成，沒有邏輯分析儀，所以沒有擷取。如果有的話，表格可以告訴我兩件事：(1) 用外部晶振量到的真實週期和 `period_us` = 5,075,265 µs 差多少，也就是 RTC 慢時鐘的頻率誤差，這會直接放大或縮小 5 秒睡眠和整個 duty cycle；(2) 週期 − HIGH − 5000 ms 這段只看 GPIO4 腳位、不靠板子時鐘量到的開機時間，可以拿來檢查 46,508 µs 這個 overhead。我的預算用的 duty cycle 1.483 % 因此**只經過板子自己的時鐘驗證**。
+> 今天分析儀沒有帶來，所以沒有擷取。如果有的話，表格可以告訴我兩件事：(1) 用外部晶振量到的真實週期和 `period_us` = 5,075,265 µs 差多少，也就是 RTC 慢時鐘的頻率誤差，這會直接放大或縮小 5 秒睡眠和整個 duty cycle；(2) 週期 − HIGH − 5000 ms 這段只看 GPIO4 腳位、不靠板子時鐘量到的開機時間，可以拿來檢查 46,508 µs 這個 overhead。我的預算用的 duty cycle 1.483 % 因此**只經過板子自己的時鐘驗證**。
 
 ---
 
@@ -193,7 +193,7 @@ above would have told you.*
 | `ble_down_us` | 206688 |
 | `ble_on_us_total` | 10425601 |
 
-（`w12/runC-radio.txt`，`report.py` → `VERDICT valid`。在家裡測，三次掃描看到 19／16／17 個 Wi-Fi 網路；沒有用手機連 `W12-HR`，所以 BLE 關閉時沒有手機連著。）
+（`w12/runC-radio.txt`，`report.py` → `VERDICT valid`。在教室測，三次掃描看到 19／16／17 個 Wi-Fi 網路；沒有用手機連 `W12-HR`，所以 BLE 關閉時沒有手機連著。）
 
 **How many bytes of your data did either radio send?** **0**
 
@@ -291,7 +291,7 @@ of them and write the difference: **`SLEEP_MODE 0` = 267,741 B（−15,824）；
 
 Edit that sentence until it is true of what you did. If you had no analyser capture, say so.
 
-> 所有時間都由板子自己量（系統計時器和 RTC 慢時鐘）；**這週在家完成，沒有邏輯分析儀，所以沒有任何時間經過外部時鐘交叉驗證**；**沒有量任何電流**，所有電流都抄自 ESP32-S3 Series Datasheet v2.2（Table 5-7、5-9、5-10），每列都寫了表格和條件；那些表格適用 ESP32-S3／S3FH8 而不是我的 S3R8，而且只算晶片。
+> 所有時間都由板子自己量（系統計時器和 RTC 慢時鐘）；**今天分析儀沒有帶來，沒有擷取，所以沒有任何時間經過外部時鐘交叉驗證**；**沒有量任何電流**，所有電流都抄自 ESP32-S3 Series Datasheet v2.2（Table 5-7、5-9、5-10），每列都寫了表格和條件；那些表格適用 ESP32-S3／S3FH8 而不是我的 S3R8，而且只算晶片。
 
 ## 11 · Judgement (one sentence, required)
 
@@ -318,7 +318,7 @@ with what range and what resolution — would have?**
 - [x] `runA-clock.txt`, `run1-b-delay.txt`, `run2-b-light.txt`, `run3-b-deep.txt`, `runC-radio.txt` in `w12/`（五個都 `VERDICT valid`）
 - [x] `w12/currents.txt` and `w12/budget.txt`（另有 `w12/budget_ai_design.txt`）
 - [x] Section 1 filled in **before** run A; section 4 **before** run 3
-- [x] The analyser capture and screenshot, or a sentence saying why not（在家，沒有分析儀，見第 6 節）
+- [x] The analyser capture and screenshot, or a sentence saying why not（今天分析儀沒有帶來，見第 6 節）
 - [x] `report.py` and `budget.py` committed, so your numbers can be reproduced（作品集 PR #4，已 merge）
 - [x] Two entries in `AI_USAGE.md` — the seven-day design and the datasheet row
 - [x] This sheet, filled in

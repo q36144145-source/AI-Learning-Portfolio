@@ -1,7 +1,7 @@
 # AI_USAGE.md — W12（陳竑勳 Q36144145）
 
 格式同每週：**what I asked · what it answered · how I checked · what I changed**。
-實驗在 2026-12-03 於家中完成（文件上的日期 26 Nov 是講義草稿日期）。
+實驗在 2026-12-03 上課時於教室完成（文件上的日期 26 Nov 是講義草稿日期）。
 
 ---
 
