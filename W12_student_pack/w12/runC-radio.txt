@@ -1,0 +1,28 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+
+=== W12 REPORT ===
+sketch               = C-radio
+work_reps            = 20000
+wifi_up_us           = 61794
+scan_us_1            = 3388556
+scan_us_2            = 6608156
+scan_us_3            = 6207934
+nets_seen_1          = 19
+nets_seen_2          = 16
+nets_seen_3          = 17
+wifi_down_us         = 3468
+wifi_on_us_total     = 16269908
+ble_up_us            = 218429
+adv_ms_requested     = 10000
+adv_us_actual        = 10000484
+ble_down_us          = 206688
+ble_on_us_total      = 10425601
+=== END ===

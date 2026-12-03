@@ -1,0 +1,36 @@
+# currents.txt - the ONE place a current enters this week's arithmetic.
+#
+# Copy this file to w12/currents.txt and replace every ___ . budget.py refuses any row
+# that is still blank, any current of zero or less, and any source it cannot read.
+#
+# Three columns, separated by spaces:   <mode>   <mA>   <source>
+#
+# The source is not decoration. It must start with one of:
+#   datasheet: <document and version>, <table title>, <test condition you are matching>
+#   measured:  <instrument and range>          (NOT "the board" - it cannot measure a current)
+#
+# For the ESP32-S3 the document is "ESP32-S3 Series Datasheet" and the currents are in the
+# section titled "Current Consumption": one table for active mode (Wi-Fi and BLE, by RF
+# state), one for Modem-sleep (by CPU clock), one for the low-power modes (Light-sleep and
+# Deep-sleep, by what is left powered). Read the CONDITION column before the number: the
+# deep-sleep rows differ by what stays powered, and the modem-sleep rows differ by clock.
+#
+# Then ask what the number does NOT include. The datasheet describes the chip. Your board
+# also carries a USB-UART bridge, a regulator and two LEDs, all of which draw current the
+# chip never sees. The datasheet figure is a floor for the board, not its value.
+#
+# Two more things the table will not tell you unless you read its notes:
+#  - The Modem-sleep and low-power tables are stated for ESP32-S3 and ESP32-S3FH8. Our boards
+#    carry the ESP32-S3R8 (with PSRAM), for which the datasheet says the current "might be
+#    higher". So your awake and sleep rows are a floor for a different chip. Say so.
+#  - The Wi-Fi table's column is "Peak (mA)". If you use it as an average, say that too.
+
+# Filled 2026-12-03 by 陳竑勳 (Q36144145). Board: ESP32-S3-DevKitC-1 N16R8 = ESP32-S3R8 chip.
+# Tables 5-9 and 5-10 are stated for ESP32-S3 / ESP32-S3FH8; for S3R8 (PSRAM) the datasheet says
+# the current "might be higher" - so awake and sleep are floors for a different chip. All three are
+# chip-only: the CH343 bridge, the regulator and the LEDs on the board are not in any of them.
+# radio: the Wi-Fi table column is "Peak (mA)"; RX is used here as if it were the average of a scan.
+# Active-scan probe-request TX (up to 340 mA peak) is not included.
+awake   65.9    datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-9 Current Consumption in Modem-sleep Mode, 240 MHz single core running 32-bit data access instructions other core idle Typ2 (all peripheral clocks enabled)
+sleep   0.008   datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-10 Current Consumption in Low-Power Modes, Deep-sleep RTC memory and RTC peripherals powered up (8 uA typ)
+radio   88      datasheet: ESP32-S3 Series Datasheet v2.2, Table 5-7 Current Consumption for Wi-Fi (2.4 GHz) in Active Mode, RX 802.11b/g/n HT20 (Peak column used as average; 3.3 V 25 C)

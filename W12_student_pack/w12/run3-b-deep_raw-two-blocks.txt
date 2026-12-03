@@ -1,0 +1,173 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 1  wake=TIMER  asked_us=5000000  got_us=5046540  overhead_us=46540
+  awake_us=28930  work_us=28049  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 2  wake=TIMER  asked_us=5000000  got_us=5046553  overhead_us=46553
+  awake_us=28930  work_us=28049  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 3  wake=TIMER  asked_us=5000000  got_us=5046510  overhead_us=46510
+  awake_us=28931  work_us=28048  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 4  wake=TIMER  asked_us=5000000  got_us=5046422  overhead_us=46422
+  awake_us=28932  work_us=28048  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 5  wake=TIMER  asked_us=5000000  got_us=5046535  overhead_us=46535
+
+=== W12 REPORT ===
+sketch               = B-sleep
+work_reps            = 20000
+sleep_mode           = 2
+sleep_mode_name      = deep
+cycles_planned       = 5
+cycles_done          = 5
+reset_reason_last    = DEEPSLEEP
+wake_cause_timer     = 5
+wake_cause_other     = 0
+sleep_rejected       = 0
+awake_us_mean        = 28757
+awake_us_max         = 28932
+work_us_mean         = 28048
+sleep_us_requested   = 5000000
+sleep_us_mean        = 5046512
+sleep_us_min         = 5046422
+sleep_us_max         = 5046553
+overhead_us_mean     = 46512
+overhead_us_max      = 46553
+=== END ===
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+fresh start: reset=POWERON mode=deep - the first sleep begins after this wake
+  awake_us=28065  work_us=28050  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 1  wake=TIMER  asked_us=5000000  got_us=5046585  overhead_us=46585
+  awake_us=28930  work_us=28049  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 2  wake=TIMER  asked_us=5000000  got_us=5046487  overhead_us=46487
+  awake_us=28931  work_us=28049  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 3  wake=TIMER  asked_us=5000000  got_us=5046503  overhead_us=46503
+  awake_us=28931  work_us=28048  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 4  wake=TIMER  asked_us=5000000  got_us=5046480  overhead_us=46480
+  awake_us=28932  work_us=28048  -> deep for 5000 ms
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x5 (DSLEEP),boot:0x8 (SPI_FAST_FLASH_BOOT)
+pro cpu reset by JTAG
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+cycle 5  wake=TIMER  asked_us=5000000  got_us=5046488  overhead_us=46488
+
+=== W12 REPORT ===
+sketch               = B-sleep
+work_reps            = 20000
+sleep_mode           = 2
+sleep_mode_name      = deep
+cycles_planned       = 5
+cycles_done          = 5
+reset_reason_last    = DEEPSLEEP
+wake_cause_timer     = 5
+wake_cause_other     = 0
+sleep_rejected       = 0
+awake_us_mean        = 28757
+awake_us_max         = 28932
+work_us_mean         = 28048
+sleep_us_requested   = 5000000
+sleep_us_mean        = 5046508
+sleep_us_min         = 5046480
+sleep_us_max         = 5046585
+overhead_us_mean     = 46508
+overhead_us_max      = 46585
+=== END ===
