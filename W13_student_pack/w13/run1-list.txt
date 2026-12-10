@@ -1,0 +1,22 @@
+﻿[bridge] device: W13 READY inject=0 thr_g=3.000 imu=1 who=0x68 addr=0x68 rec_max_s=60 confirm_ms=10000
+[bridge] device answers on COM7
+[bridge] serving MCP on stdio; device=serial:COM7
+[bridge] client initialized
+[bridge] stdin closed; 0 tool calls served
+server  w13-bridge w13.1  protocol 2025-03-26
+
+get_vitals
+   Read the device's latest motion magnitude (g), die temperature (C) and the age of that reading. Read-only. Refused if the reading is stale.
+   inputSchema: {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+
+start_recording
+   Record motion at 50 Hz for duration_s seconds (1 to 60). One job at a time. Returns the job id. Reversible: the job ends on its own.
+   inputSchema: {"type": "object", "properties": {"duration_s": {"type": "integer", "description": "seconds, 1..60"}}, "required": ["duration_s"], "additionalProperties": false}
+
+set_alarm_threshold
+   Request a new motion-alarm threshold in g, strictly between 1.0 and 8.0. The device will NOT apply it until a human presses the BOOT button on the board within 10 s. Returns pending=true; read get_status to learn the outcome.
+   inputSchema: {"type": "object", "properties": {"value_g": {"type": "number", "description": "threshold in g, 1.0 < v < 8.0"}}, "required": ["value_g"], "additionalProperties": false}
+
+get_status
+   Current threshold, whether a change is pending, the running recording job, refusal and alarm counters, and every event the device raised since the last call (alarms, recording done, threshold applied or timed out).
+   inputSchema: {"type": "object", "properties": {}, "required": [], "additionalProperties": false}

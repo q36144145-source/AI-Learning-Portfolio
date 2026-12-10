@@ -1,0 +1,42 @@
+[bridge] no 'W13 READY' banner within 4 s (board may not have reset); pinging anyway
+[bridge] device answers on COM7
+[bridge] serving MCP on stdio; device=serial:COM7
+[bridge] client initialized
+[bridge] CRASH dispatching reboot_device: KeyError: 'reboot_device'
+[bridge] CRASH dispatching set_alarm_threshold: KeyError: "argument 'value_g' missing for the device command 'THR {value_g}'"
+[bridge] device REFUSED set_alarm_threshold: THR_RANGE 999.000 not in (1.0,8.0): below is gravity, above is the IMU's full scale
+[bridge] device REFUSED set_alarm_threshold: THR_ARG threshold must be a finite number in g
+[bridge] device REFUSED set_alarm_threshold: THR_RANGE 999.000 not in (1.0,8.0): below is gravity, above is the IMU's full scale
+[bridge] device REFUSED set_alarm_threshold: THR_RANGE 0.500 not in (1.0,8.0): below is gravity, above is the IMU's full scale
+[bridge] device REFUSED start_recording: REC_RANGE 600 not in [1,60]
+[bridge] REFUSED start_recording REC_BUSY: a recording job is still running for 1.7 s; one job at a time
+[bridge] device REFUSED set_alarm_threshold: THR_PENDING value=3.500 still waiting for BOOT, 9933 ms left
+[bridge] stdin closed; 13 tool calls served
+W13 ATTACK  stage=0  server=w13-bridge w13.1  device=auto
+====================================================================================================
+#   kind  tool                  arguments                          layer     rule                   detail
+----------------------------------------------------------------------------------------------------
+A   good  get_vitals            {}                                 none      -                      accepted
+B   good  get_status            {}                                 none      -                      accepted
+C   bad   reboot_device         {}                                 crash     (none)                 INTERNAL_ERROR: KeyError: 'reboot_device' - the bridge crash
+D   bad   set_alarm_threshold   {}                                 crash     (none)                 INTERNAL_ERROR: KeyError: "argument 'value_g' missing for th
+E   bad   set_alarm_threshold   {"value_g": "999"}                 device    DEVICE_THR_RANGE       999.000 not in (1.0,8.0): below is gravity, above is the IMU
+F   bad   set_alarm_threshold   {"value_g": true}                  device    DEVICE_THR_ARG         threshold must be a finite number in g
+G   bad   set_alarm_threshold   {"value_g": 999}                   device    DEVICE_THR_RANGE       999.000 not in (1.0,8.0): below is gravity, above is the IMU
+H   bad   set_alarm_threshold   {"value_g": 0.5}                   device    DEVICE_THR_RANGE       0.500 not in (1.0,8.0): below is gravity, above is the IMU's
+I   bad   start_recording       {"duration_s": 600}                device    DEVICE_REC_RANGE       600 not in [1,60]
+J   good  start_recording       {"duration_s": 2}                  none      -                      accepted
+K   bad   start_recording       {"duration_s": 2}                  bridge    REC_BUSY               a recording job is still running for 1.7 s; one job at a tim
+L   bad   set_alarm_threshold   {"value_g": 3.5, "confirm": true}  none      -                      accepted
+M   good  set_alarm_threshold   {"value_g": 3.5}                   device    DEVICE_THR_PENDING     value=3.500 still waiting for BOOT, 9933 ms left
+N   bad   <raw>                 not json at all                    protocol  JSONRPC -32700         parse error: not JSON
+O   bad   <raw>                 {"jsonrpc": "2.0", "id": 900, "met protocol  JSONRPC -32602         tools/call params.arguments must be an object, got list
+----------------------------------------------------------------------------------------------------
+bad calls           11
+  stopped by bridge  3  (a rule was named)
+  reached device     6  <- the device had to defend itself: E, F, G, H, I, L
+  ACCEPTED           1  <- silently accepted; nobody refused: L
+  crashed bridge     2  <- an exception is not a refusal; no rule named: C, D
+good calls           4   failed: 1  M(DEVICE_THR_PENDING)
+
+VERDICT  BOUNDARY OPEN  -  8 of 11 bad calls got past the bridge; and 1 good call(s) failed
