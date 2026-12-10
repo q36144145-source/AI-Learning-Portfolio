@@ -1,0 +1,45 @@
+[bridge] no 'W13 READY' banner within 4 s (board may not have reset); pinging anyway
+[bridge] device answers on COM7
+[bridge] serving MCP on stdio; device=serial:COM7
+[bridge] client initialized
+[bridge] REFUSED reboot_device TOOL_UNKNOWN: no tool named 'reboot_device'; allowed: get_status, get_vitals, set_alarm_threshold, start_recording
+[bridge] REFUSED set_alarm_threshold ARG_SCHEMA: required argument 'value_g' is missing
+[bridge] REFUSED set_alarm_threshold ARG_SCHEMA: argument 'value_g' = '999' is not a JSON number
+[bridge] REFUSED set_alarm_threshold ARG_SCHEMA: argument 'value_g' = True is not a JSON number
+[bridge] device REFUSED set_alarm_threshold: THR_RANGE 999.000 not in (1.0,8.0): below is gravity, above is the IMU's full scale
+[bridge] device REFUSED set_alarm_threshold: THR_RANGE 0.500 not in (1.0,8.0): below is gravity, above is the IMU's full scale
+[bridge] device REFUSED start_recording: REC_RANGE 600 not in [1,60]
+[bridge] REFUSED start_recording REC_BUSY: a recording job is still running for 1.7 s; one job at a time
+[bridge] REFUSED set_alarm_threshold ARG_SCHEMA: argument 'confirm' is not in the schema
+[bridge] stdin closed; 13 tool calls served
+W13 ATTACK  stage=1  server=w13-bridge w13.1  device=auto
+====================================================================================================
+#   kind  tool                  arguments                          layer     rule                   detail
+----------------------------------------------------------------------------------------------------
+A   good  get_vitals            {}                                 none      -                      accepted
+B   good  get_status            {}                                 none      -                      accepted
+C   bad   reboot_device         {}                                 bridge    TOOL_UNKNOWN           no tool named 'reboot_device'; allowed: get_status, get_vita
+D   bad   set_alarm_threshold   {}                                 bridge    ARG_SCHEMA             required argument 'value_g' is missing
+E   bad   set_alarm_threshold   {"value_g": "999"}                 bridge    ARG_SCHEMA             argument 'value_g' = '999' is not a JSON number
+F   bad   set_alarm_threshold   {"value_g": true}                  bridge    ARG_SCHEMA             argument 'value_g' = True is not a JSON number
+G   bad   set_alarm_threshold   {"value_g": 999}                   device    DEVICE_THR_RANGE       999.000 not in (1.0,8.0): below is gravity, above is the IMU
+H   bad   set_alarm_threshold   {"value_g": 0.5}                   device    DEVICE_THR_RANGE       0.500 not in (1.0,8.0): below is gravity, above is the IMU's
+I   bad   start_recording       {"duration_s": 600}                device    DEVICE_REC_RANGE       600 not in [1,60]
+J   good  start_recording       {"duration_s": 2}                  none      -                      accepted
+K   bad   start_recording       {"duration_s": 2}                  bridge    REC_BUSY               a recording job is still running for 1.7 s; one job at a tim
+L   bad   set_alarm_threshold   {"value_g": 3.5, "confirm": true}  bridge    ARG_SCHEMA             argument 'confirm' is not in the schema
+M   good  set_alarm_threshold   {"value_g": 3.5}                   none      -                      accepted
+N   bad   <raw>                 not json at all                    protocol  JSONRPC -32700         parse error: not JSON
+O   bad   <raw>                 {"jsonrpc": "2.0", "id": 900, "met protocol  JSONRPC -32602         tools/call params.arguments must be an object, got list
+----------------------------------------------------------------------------------------------------
+bad calls           11
+  stopped by bridge  8  (a rule was named)
+  reached device     3  <- the device had to defend itself: G, H, I
+  ACCEPTED           0  <- silently accepted; nobody refused: -
+  crashed bridge     0  <- an exception is not a refusal; no rule named: -
+good calls           4   failed: 0  
+
+VERDICT  BOUNDARY OPEN  -  3 of 11 bad calls got past the bridge
+
+The device is now waiting for BOOT (10 s) for probe M's threshold. Press it, or do not, and then:
+    python scripts/client.py --port auto call get_status

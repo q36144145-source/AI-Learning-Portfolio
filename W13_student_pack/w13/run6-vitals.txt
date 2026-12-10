@@ -1,0 +1,9 @@
+[bridge] no 'W13 READY' banner within 4 s (board may not have reset); pinging anyway
+[bridge] device answers on COM7
+[bridge] serving MCP on stdio; device=serial:COM7
+[bridge] client initialized
+[bridge] stdin closed; 1 tool calls served
+server  w13-bridge w13.1  protocol 2025-03-26
+call    get_vitals {}
+result  ok {"acc_g": 0.95, "age_ms": 8, "imu": 1, "source": "serial:COM7", "temp_c": 37.6, "tool": "get_vitals", "who": "0x68"}
+rtt     80699 us (client-measured, whole round trip)

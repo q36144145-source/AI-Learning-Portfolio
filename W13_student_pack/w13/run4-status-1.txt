@@ -1,0 +1,9 @@
+[bridge] no 'W13 READY' banner within 4 s (board may not have reset); pinging anyway
+[bridge] device answers on COM7
+[bridge] serving MCP on stdio; device=serial:COM7
+[bridge] client initialized
+[bridge] stdin closed; 1 tool calls served
+server  w13-bridge w13.1  protocol 2025-03-26
+call    get_status {}
+result  ok {"alarms": 1, "events": ["THR_APPLIED value=3.500 was=3.000 by=BOOT", "REC_DONE job=4 n=100 max_g=1.945 mean_g=0.960"], "inject": 0, "msg": "ok", "pending": 0, "pending_g": 0.0, "rec_job": 0, "rec_left_ms": 0, "refused": 15, "source": "serial:COM7", "thr_g": 3.5, "tool": "get_status", "uptime_ms": 460599}
+rtt     127095 us (client-measured, whole round trip)

@@ -1,0 +1,31 @@
+W13 LATENCY  w13/bridge.log  (83 tools/call entries)
+
+DEVICE  serial:COM7
+tool                  outcome      n  policy us (min/med/max)      device us (min/med/max)      total us (min/med/max)      
+----------------------------------------------------------------------------------------------------------------------------
+get_status            ok          21  4 / 16 / 25                  62884 / 79450 / 86856        123060 / 141057 / 150965    
+get_vitals            ok          11  7 / 16 / 18                  59669 / 63790 / 79984        59716 / 63835 / 80040       
+reboot_device         refused      3  29 / 30 / 32                 -                            31 / 33 / 35                
+reboot_device         crash        1  6 / 6 / 6                    -                            31 / 31 / 31                
+set_alarm_threshold   ok           6  2 / 9 / 25                   63269 / 65634 / 68429        63302 / 65661 / 68450       
+set_alarm_threshold   refused     11  8 / 14 / 25                  -                            8 / 15 / 27                 
+set_alarm_threshold   device_refused   12  3 / 7 / 20                   59480 / 63166 / 64027        59492 / 63178 / 64038       
+set_alarm_threshold   crash        2  4 / 4 / 5                    -                            22 / 32 / 41                
+start_recording       ok           4  6 / 10 / 32                  59699 / 63134 / 63878        59722 / 63190 / 63911       
+start_recording       refused      5  11 / 46 / 52                 -                            12 / 51 / 56                
+start_recording       device_refused    3  10 / 12 / 26                 62739 / 63316 / 64583        62756 / 63352 / 64602       
+<model deciding>      -            -  -                            -                            NOT MEASURED - no model in the loop
+
+REFUSALS by layer and rule
+  bridge    (none)                 3
+  bridge    ARG_SCHEMA             8
+  bridge    RANGE                  4
+  bridge    REC_BUSY               4
+  bridge    TOOL_UNKNOWN           3
+  device    DEVICE_REC_RANGE       3
+  device    DEVICE_THR_ARG         2
+  device    DEVICE_THR_PENDING     2
+  device    DEVICE_THR_RANGE       8
+
+SEGMENTS  policy = your rules; device = wire + the device's own work; total = parse to answer.
+          client rtt (printed by client.py) - total = the two pipes and the JSON on both sides.
