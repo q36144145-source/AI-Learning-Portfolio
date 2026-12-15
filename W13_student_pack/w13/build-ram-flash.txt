@@ -1,0 +1,11 @@
+﻿
+--- #define INJECT 0  (pio run, C:\dev\bme3301\w13)
+RAM:   [=         ]   6.2% (used 20188 bytes from 327680 bytes)
+Flash: [=         ]   9.2% (used 306641 bytes from 3342336 bytes)
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 7.89 seconds =========================
+--- #define INJECT 1  (pio run, C:\dev\bme3301\w13)
+RAM:   [=         ]   6.2% (used 20188 bytes from 327680 bytes)
+Flash: [=         ]   9.2% (used 306769 bytes from 3342336 bytes)
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 2.95 seconds =========================
