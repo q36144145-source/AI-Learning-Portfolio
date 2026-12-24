@@ -1,0 +1,3 @@
+﻿EVT hang once -> watchdog panic text: 3.03 s
+EVT hang once -> BOOT line: 5.32 s
+(PC clock, measure_hang.py, log partB_hang_timing.log)

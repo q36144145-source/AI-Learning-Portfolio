@@ -1,0 +1,38 @@
+=== fault_report ===
+file: logs/guided-partB-261224-093539.log
+D lines: 843   thresholds: stale > 200 ms, stuck >= 25 samples
+  line 512: BOOT,reason=TASK_WDT,crashes=1,limit=3,wdt_s=3
+  line 513: IMU,addr=0x68,who=0x68
+  line 647: BOOT,reason=TASK_WDT,crashes=1,limit=3,wdt_s=3
+  line 648: IMU,addr=0x68,who=0x68
+  line 679: BOOT,reason=TASK_WDT,crashes=2,limit=3,wdt_s=3
+  line 680: IMU,addr=0x68,who=0x68
+  line 711: BOOT,reason=TASK_WDT,crashes=3,limit=3,wdt_s=3
+  line 712: SAFE,crashes=3,last=TASK_WDT,sensor not started,press c to clear
+  line 713: SAFE,crashes=3,last=TASK_WDT,sensor not started,press c to clear
+  line 714: SAFE,crashes=3,last=TASK_WDT,sensor not started,press c to clear
+  line 715: SAFE,crashes=3,last=TASK_WDT,sensor not started,press c to clear
+  line 716: SAFE,crashes=3,last=TASK_WDT,sensor not started,press c to clear
+  line 730: BOOT,reason=SW,crashes=0,limit=3,wdt_s=3
+  line 731: IMU,addr=0x68,who=0x68
+  SAFE lines: 5 (the sensor was not started)
+
+-- GUARDED  lines 1-480 of the file  (480 D lines, 47.9 s)
+   no bad data in this stretch
+
+-- NAIVE  lines 514-616 of the file  (101 D lines, 10.0 s)
+   no bad data in this stretch
+
+-- NAIVE  lines 732-782 of the file  (51 D lines, 5.0 s)
+   no bad data in this stretch
+
+-- GUARDED  lines 784-997 of the file  (211 D lines, 21.0 s)
+   episode 1: no fresh sample, data bad from ms 13702
+      lines while bad: 89   shown as OK while bad: 0   i2c_err rose by 445
+      first STALE/FAULT: +241 ms
+      first FAULT:       +1041 ms
+      OK again:          +1100 ms after the data came back
+
+== summary: lines shown as OK while the data was bad ==
+   NAIVE    0 of 0 bad lines (log had 152 D lines in this mode)
+   GUARDED  0 of 89 bad lines (log had 691 D lines in this mode)

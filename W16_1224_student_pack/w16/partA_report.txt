@@ -1,0 +1,36 @@
+=== fault_report ===
+file: logs/guided-partA-261224-093143.log
+D lines: 1541   thresholds: stale > 200 ms, stuck >= 25 samples
+  line 633: BOOT,reason=POWERON,crashes=0,limit=3,wdt_s=3
+  line 634: IMU,addr=0x68,who=0x68
+
+-- GUARDED  lines 1-621 of the file  (621 D lines, 62.0 s)
+   no bad data in this stretch
+
+-- NAIVE  lines 635-1106 of the file  (470 D lines, 46.9 s)
+   episode 1: no fresh sample, data bad from ms 24787
+      lines while bad: 94   shown as OK while bad: 94   i2c_err rose by 470
+      first STALE/FAULT: never
+      first FAULT:       never
+      OK again:          +100 ms after the data came back
+   episode 2: stuck values, data bad from ms 39048
+      lines while bad: 45   shown as OK while bad: 45   i2c_err rose by 0
+      first STALE/FAULT: never
+      first FAULT:       never
+      OK again:          +100 ms after the data came back
+
+-- GUARDED  lines 1108-1565 of the file  (450 D lines, 44.9 s)
+   episode 1: no fresh sample, data bad from ms 70127
+      lines while bad: 92   shown as OK while bad: 0   i2c_err rose by 460
+      first STALE/FAULT: +201 ms
+      first FAULT:       +1001 ms
+      OK again:          +1100 ms after the data came back
+   episode 2: stuck values, data bad from ms 84068
+      lines while bad: 45   shown as OK while bad: 0   i2c_err rose by 0
+      first STALE/FAULT: +560 ms
+      first FAULT:       +1360 ms
+      OK again:          +1100 ms after the data came back
+
+== summary: lines shown as OK while the data was bad ==
+   NAIVE    139 of 139 bad lines (log had 470 D lines in this mode)
+   GUARDED  0 of 137 bad lines (log had 1071 D lines in this mode)

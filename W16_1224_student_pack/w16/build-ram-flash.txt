@@ -1,0 +1,6 @@
+$ pio run    (w16, src/main.cpp = sketches/fault_guard.cpp; espressif32@7.1.3)
+Building in release mode
+Checking size .pio\build\esp32-s3-devkitc-1\firmware.elf
+RAM:   [=         ]   5.7% (used 18736 bytes from 327680 bytes)
+Flash: [=         ]   8.3% (used 277125 bytes from 3342336 bytes)
+========================= [SUCCESS] Took 1.86 seconds =========================
